@@ -2,10 +2,10 @@ from typing import override
 
 import magicbot
 import telemetry
-from wpilib import Field2d, Timer, XboxController
+from wpilib import Field2d, RobotController, Timer, XboxController
 
 from components.chassis import ChassisComponent
-from swerves.potatobot import tuner_constants
+from swerves.potatobot import tuner_constants as potato_tuner_constants
 
 
 class Jackie(magicbot.MagicRobot):
@@ -17,7 +17,10 @@ class Jackie(magicbot.MagicRobot):
 
         self.field = Field2d()
 
-        self.chassis_tuner_constants = tuner_constants
+        if RobotController.get_serial_number() == "0xdeadbeef":
+            self.chassis_tuner_constants = potato_tuner_constants
+        else:
+            self.chassis_tuner_constants = potato_tuner_constants
 
         self.sim_loop_timer = Timer()
         self.sim_loop_timer.start()
