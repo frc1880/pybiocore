@@ -55,7 +55,7 @@ class ChassisComponent:
 
         self.robot_request = requests.RobotCentric()
 
-        self.request = requests.Idle()
+        self.request: requests.SwerveRequest = requests.Idle()
 
         self.telemetry = SwerveTelemetry(tuner_constants.speed_at_12_volts)
 
